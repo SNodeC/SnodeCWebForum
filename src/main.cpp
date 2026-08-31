@@ -11,6 +11,7 @@
 #include "service/TopicService.h"
 #include "service/UserService.h"
 #include "utils/Utils.h"
+#include <SemanticLog.h>
 #include <database/mariadb/MariaDBClient.h>
 #include <database/mariadb/MariaDBCommand.h>
 #include <database/mariadb/MariaDBCommandSequence.h>
@@ -404,9 +405,10 @@ int main(int argc, char *argv[]) {
       8080, [](const express::legacy::in::WebApp::SocketAddress &socketAddress,
                int err) {
         if (err != 0) {
-          PLOG(FATAL) << "listen on port 8080";
+          snode::semantic::sysError(snode::semantic::appLog(), logger::LogLevel::Critical, err)
+              << "listen on port 8080";
         } else {
-          VLOG(0) << "snode.c listening on port 8080 for legacy connections";
+          snode::semantic::appLog().info() << "snode.c listening on port 8080 for legacy connections";
         }
       });
   /*
@@ -415,9 +417,10 @@ int main(int argc, char *argv[]) {
                 const express::legacy::in::WebApp::SocketAddress &socketAddress,
                 int err) {
             if (err != 0) {
-                PLOG(FATAL) << "listen on port 8088";
+                snode::semantic::sysError(snode::semantic::appLog(), logger::LogLevel::Critical, err)
+                    << "listen on port 8088";
             } else {
-                VLOG(0) << "snode.c listening on port 8088 for SSL/TLS
+                snode::semantic::appLog().info() << "snode.c listening on port 8088 for SSL/TLS
      connections";
             }
         });
